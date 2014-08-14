@@ -141,8 +141,6 @@ public class ArmoredOutputStream
         {
             nl = "\r\n";
         }
-
-        setHeader(VERSION_HDR, DEFAULT_VERSION);
     }
 
     /**
@@ -264,14 +262,7 @@ public class ArmoredOutputStream
     @Deprecated
     public void resetHeaders()
     {
-        List<String> versions = headers.get(VERSION_HDR);
-
         headers.clear();
-
-        if (versions != null)
-        {
-            headers.put(VERSION_HDR, versions);
-        }
     }
 
     /**
