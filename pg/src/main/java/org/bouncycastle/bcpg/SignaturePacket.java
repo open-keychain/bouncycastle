@@ -131,7 +131,8 @@ public class SignaturePacket
         {
             Streams.drain(in);
 
-            throw new UnsupportedPacketVersionException("unsupported version: " + version);
+            // throw new UnsupportedPacketVersionException("unsupported version: " + version);
+            throw new IOException("unsupported version: " + version);
         }
         
         fingerPrint = new byte[2];
