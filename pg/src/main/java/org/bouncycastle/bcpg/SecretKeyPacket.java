@@ -138,7 +138,13 @@ public class SecretKeyPacket
         {
             if (s2kUsage != 0 && iv == null)
             {
-                if (encAlgorithm < 7)
+                // For the GNU divert-to-card type, the serial number of the card is stored in the IV
+                if (s2k != null && s2k.getType() == S2K.GNU_DUMMY_S2K && s2k.getProtectionMode() == S2K.GNU_PROTECTION_MODE_DIVERT_TO_CARD)
+                {
+                    int len = in.read();
+                    iv = new byte[len];
+                }
+                else if (encAlgorithm < 7)
                 {
                     iv = new byte[8];
                 }
@@ -312,6 +318,12 @@ public class SecretKeyPacket
         }
         if (iv != null)
         {
+            // If this is a divert-to-card, write the length of the serial number at the start of the iv
+            if (s2k != null && s2k.getType() == S2K.GNU_DUMMY_S2K
+                    && s2k.getProtectionMode() == S2K.GNU_PROTECTION_MODE_DIVERT_TO_CARD)
+            {
+                conditionalParameters.write(iv.length);
+            }
             // since USAGE_AEAD and other types that use an IV are mutually exclusive,
             // we use the IV field for both v4 IVs and v6 AEAD nonces
             conditionalParameters.write(iv);
