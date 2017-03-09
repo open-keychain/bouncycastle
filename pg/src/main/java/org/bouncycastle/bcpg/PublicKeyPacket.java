@@ -86,7 +86,8 @@ public class PublicKeyPacket
             key = new Ed448PublicBCPGKey(in);
             break;
         default:
-            throw new IOException("unknown PGP public key algorithm encountered: " + algorithm);
+            key = new OpaquePublicBCPGKey(in);
+            break;
         }
     }
 
