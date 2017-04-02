@@ -254,6 +254,11 @@ public class ArmoredInputStream
             
             while ((c = in.read()) >= 0)
             {
+                // GPG4USB emits CRCRLF line endings - just ignore subsequent '\r' characters
+                if (last == '\r' && c == '\r')
+                {
+                    continue;
+                }
                 if (last == '\r' && c == '\n')
                 {
                     crLf = true;
@@ -300,6 +305,10 @@ public class ArmoredInputStream
             if (crLf)
             {
                 int nl = in.read(); // skip last \n
+                // GPG4USB emits CRCRLF line endings, so we might need to ignore an additional cr here
+                if (nl == '\r') {
+                    nl = in.read();
+                }
                 if (nl != '\n')
                 {
                     throw new ArmoredInputException("inconsistent line endings in headers");
