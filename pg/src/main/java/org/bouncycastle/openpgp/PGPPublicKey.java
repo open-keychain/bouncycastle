@@ -447,8 +447,7 @@ public class PGPPublicKey
     public boolean isMasterKey()
     {
         // this might seem a bit excessive, but we're also trying to flag something can't be a master key.
-        return !(publicPk instanceof PublicSubkeyPacket)
-            && !(this.isEncryptionKey() && publicPk.getAlgorithm() != PublicKeyAlgorithmTags.RSA_GENERAL);
+        return (subSigs == null);
     }
 
     /**
