@@ -13,7 +13,14 @@ public class UserAttributeSubpacket
     int                type;
     private boolean    forceLongLength;   // we preserve this as not everyone encodes length properly.
     protected byte[]   data;
-    
+
+    public static UserAttributeSubpacket create(
+            int type,
+            byte[]         data)
+    {
+        return new UserAttributeSubpacket(type, data);
+    }
+
     protected UserAttributeSubpacket(
         int            type,
         byte[]         data)
