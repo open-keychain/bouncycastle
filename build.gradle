@@ -7,7 +7,8 @@ buildscript {
 }
 
 plugins {
-  id "io.spring.nohttp" version "0.0.8"
+  // commented out because it causes gradle crashes
+//  id "io.spring.nohttp" version "0.0.8"
   id "checkstyle"
   id "jacoco"
   id "net.ltgt.errorprone" version "2.0.2"
@@ -23,7 +24,7 @@ if (JavaVersion.current().isJava8Compatible())
 }
 
 // this needs to go here, otherwise it can't find config
-apply plugin: 'io.spring.nohttp'
+//apply plugin: 'io.spring.nohttp'
 
 allprojects {
   apply plugin: 'java'
@@ -207,9 +208,9 @@ subprojects {
     sourceSets = [project.sourceSets.main]
   }
 
-  nohttp {
-    source.exclude '**/*.rsp'
-  }
+//  nohttp {
+//    source.exclude '**/*.rsp'
+//  }
 
   jacocoTestReport {
     dependsOn test // tests are required to run before generating the report
