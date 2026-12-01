@@ -54,17 +54,19 @@ subprojects {
   apply plugin: 'eclipse'
 
   JavaVersion current = JavaVersion.current();
-  if (current.compareTo(JavaVersion.VERSION_1_8) <= 0)
-  {
-    ext.vmrange = 'jdk15to18'
-    sourceCompatibility = 1.5
-    targetCompatibility = 1.5
-  }
-  else
-  {
-    ext.vmrange = 'jdk18on'
-    sourceCompatibility = 1.8
-    targetCompatibility = 1.8
+  java {
+    if (current.compareTo(JavaVersion.VERSION_1_8) <= 0)
+    {
+      ext.vmrange = 'jdk15to18'
+      sourceCompatibility = JavaVersion.VERSION_1_5
+      targetCompatibility = JavaVersion.VERSION_1_5
+    }
+    else
+    {
+      ext.vmrange = 'jdk18on'
+      sourceCompatibility = JavaVersion.VERSION_1_8
+      targetCompatibility = JavaVersion.VERSION_1_8
+    }
   }
 
  task testFull(type:Test) {
